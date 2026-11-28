@@ -817,18 +817,18 @@ zzrenvcheck::check_packages(
 which a CI job runs as well. `make fix-renv` runs the
 same check with repair enabled, on a developer's machine
 before a commit. On the scratch project above, with a
-minimal `DESCRIPTION` added, version 0.11.1 printed
+minimal `DESCRIPTION` added, version 0.11.2 printed
 'Validation failed.' and exited with status 1. Without
 a `DESCRIPTION` file it printed that the file was not
 found and also exited with status 1; version 0.10.0
 exited with status 0 there, so on such a project its
 gate could not fail. The package is not on CRAN, so the
-CI job installs it pinned to one commit, the 0.11.1
+CI job installs it pinned to one commit, the 0.11.2
 release:
 
 ```r
 remotes::install_github(
-  'rgt47/zzrenvcheck@8bb13cba2dad5d39560e6c0ec5e976890fedd7e5'
+  'rgt47/zzrenvcheck@31d41cdcced3b732cf38efbf789461cd05ee8f8f'
 )
 ```
 :::
@@ -868,7 +868,17 @@ its strict mode it scans the `tests/`, `vignettes/`, and
 directories. It skips `README` files and the example
 directories (`man/examples`, `inst/examples`), whose
 install-and-demonstrate code would otherwise raise false
-alarms. A separate pass reads the `Dockerfile`, the
+alarms. For the same reason it reads only the code
+chunks of a document, not its prose, and skips a chunk
+marked `eval: false`, which is shown and never run; a
+`library()` call written inside a string, as code that
+writes a script does, is not counted either.
+`renv::dependencies()` makes the same exclusions. Before
+version 0.11.2 it scanned unevaluated chunks and calls
+inside strings, and read version pins from prose, so
+this book's own source failed the gate on its teaching
+examples. A
+separate pass reads the `Dockerfile`, the
 `Makefile`, `install.sh`, and `.Rprofile` for
 version-pinned installs such as `pak('survival@3.5-8')`,
 and so catches a version fixed in the container recipe

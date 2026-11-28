@@ -460,3 +460,47 @@ come from an old template (its exit snapshot still defaults on);
 regenerating them with `zzc update` was left for the author. The
 configs-naming-`analysis` migration and the auto-restore wording in
 the zzcollab vignettes remain open from T-C.
+
+### Follow-up releases (2026-11-28 15:04 PST)
+
+**Book templates.** The book repository's `Makefile` and `.Rprofile`
+were regenerated with `zzc update`, first to 0.4.1 (`644c670`, merged
+`e833d68`, deployed) and then to 0.4.2 (this branch). The exit
+snapshot now defaults off. The repository has no Dockerfile and its
+workflows do not call `make`, so the render path is unchanged.
+
+**zzrenvcheck 0.11.2** (tag `v0.11.2`, commit `31d41cd`). With the
+0.4.1 templates, `make check-renv` failed on the book itself. Three
+defects in the R Markdown and Quarto scan were the cause:
+
+- chunks marked `eval: false` were scanned (Ch 3 `skeleton-commands`:
+  `usethis`, `devtools`, `pkgdown`);
+- `library()` and `require()` were matched inside strings (Ch 6, Ch 9,
+  and the instructor guide: `rix`, `sandwich`);
+- the version-pin scan did not mask prose (Ch 4
+  `` `pak('survival@3.5-8')` `` and a `rang` pin).
+
+`renv::dependencies()` (renv 1.2.3) reported none of the five packages
+for those chapters (V). The fix aligns the gate with it. 21 new
+assertions; 12 fail on 0.11.1 (V). `R CMD check` Status OK, 240
+results (V).
+
+**zzcollab 0.4.2** (tag `v0.4.2`, commit `26d2f36`). The zzrenvcheck
+minimum is v0.11.2. A version-rule case checks that an installed
+0.11.1 is upgraded, and it fails with the old minimum (V). The
+outdated-template warning now says `zzc update --dry-run`, then
+`zzc update`, instead of `zzc doctor` (`f6895f7`). Shell suite: 229
+passed, 15 failed; the failures are in the same four files as before
+(V).
+
+**Book.** Ch 4: the gate run was repeated on 0.11.2, installed from
+the pinned commit (status 1 with and without `DESCRIPTION`) (V). The
+pin moved to `31d41cd`, and the scanning box names the three
+exclusions. Conventions: the boxes describe 0.4.2 and 0.11.2. With the
+0.4.2 Makefile, `make check-renv` installed v0.11.2 on the host and
+passed on the book (V); with the 0.4.1 Makefile it failed (V).
+
+**Not done.** The 'unused `parallel`, `stats`, `utils`' note is still
+printed (base packages are dropped from the code scan); it does not
+affect the exit code. Failures in `test-capture-matrix.sh` varied from
+11 to 17 across runs (unexplained).

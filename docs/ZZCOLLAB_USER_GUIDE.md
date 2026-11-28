@@ -1,4 +1,4 @@
-<!-- zzcollab ZZCOLLAB_USER_GUIDE.md v0.4.1 -->
+<!-- zzcollab ZZCOLLAB_USER_GUIDE.md v0.4.2 -->
 # ZZCOLLAB User Guide
 
 ## Table of Contents

@@ -1,5 +1,5 @@
 # ==========================================
-# zzcollab .Rprofile v0.4.1
+# zzcollab .Rprofile v0.4.2
 # ==========================================
 # Part 1: User Personal Settings (from ~/.Rprofile)
 # Part 2: renv Activation + Reproducibility Options
