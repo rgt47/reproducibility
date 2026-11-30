@@ -28,6 +28,13 @@ Recorded 2026-11-26 at the Phase 29 checkpoint (AskUserQuestion):
 | D31 | The Shell Primer and Setup Appendix move into an unnumbered 'Getting set up' part placed just before Version Control, with pointers kept in the appendices. Chapter numbers do not change because of it. |
 | D32 | Front matter: drop the PDF lists of figures and tables, place Conventions after the Introduction, and remove the duplicate License section from the Welcome page. Chapter 2's apparatus is not reordered. |
 
+Recorded 2026-11-29 from the author's statement 'the target reader is
+a first year biostatistics or data-science graduate student':
+
+| ID | Decision | Supersedes or reopens |
+|---|---|---|
+| D37 | Audience: a first-year graduate student in biostatistics or data science. The Welcome page states it. The title stays 'Reproducible Research for the Health Sciences', unchanged, with no new subtitle. The D26 bridges (multi-field cases, Python and Stata boxes, Appendix C) all stay. | Supersedes D26's audience only |
+
 ## 2. Phases
 
 Each phase on its own branch, stacked, verified by the tinytest suite
