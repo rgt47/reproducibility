@@ -33,7 +33,7 @@ a first year biostatistics or data-science graduate student':
 
 | ID | Decision | Supersedes or reopens |
 |---|---|---|
-| D37 | Audience: a first-year graduate student in biostatistics or data science. The Welcome page states it. Still open: whether the title keeps 'for the Health Sciences', and whether the D26 bridges for other fields (multi-field cases, Python and Stata boxes, Appendix C) stay, shrink, or go. | Supersedes D26's audience; the bridges built under D26 stay until the author decides |
+| D37 | Audience: a first-year graduate student in biostatistics or data science. The Welcome page states it. The title stays 'Reproducible Research for the Health Sciences', unchanged, with no new subtitle. The D26 bridges (multi-field cases, Python and Stata boxes, Appendix C) all stay. | Supersedes D26's audience only |
 
 ## 2. Phases
 
