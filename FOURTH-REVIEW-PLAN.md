@@ -28,6 +28,13 @@ Recorded 2026-11-26 at the Phase 29 checkpoint (AskUserQuestion):
 | D31 | The Shell Primer and Setup Appendix move into an unnumbered 'Getting set up' part placed just before Version Control, with pointers kept in the appendices. Chapter numbers do not change because of it. |
 | D32 | Front matter: drop the PDF lists of figures and tables, place Conventions after the Introduction, and remove the duplicate License section from the Welcome page. Chapter 2's apparatus is not reordered. |
 
+Recorded 2026-11-29 from the author's statement 'the target reader is
+a first year biostatistics or data-science graduate student':
+
+| ID | Decision | Supersedes or reopens |
+|---|---|---|
+| D37 | Audience: a first-year graduate student in biostatistics or data science. The Welcome page states it. Still open: whether the title keeps 'for the Health Sciences', and whether the D26 bridges for other fields (multi-field cases, Python and Stata boxes, Appendix C) stay, shrink, or go. | Supersedes D26's audience; the bridges built under D26 stay until the author decides |
+
 ## 2. Phases
 
 Each phase on its own branch, stacked, verified by the tinytest suite

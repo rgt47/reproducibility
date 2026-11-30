@@ -50,14 +50,15 @@ operate this one.
 
 ## Who the book is for
 
-The reader we have in mind is a graduate student, often in
-the first year, in any field that analyzes data to test
-claims about the world. The health sciences, psychology,
-economics, and ecology are examples. Such a reader
-produces analyses that others will need to trust, audit,
-and rebuild. The book's examples come from health research,
-where the stakes of an analysis are easy to see, but the
-principles apply to any empirical field.
+The reader we have in mind is a first-year graduate
+student in biostatistics or data science. Such a reader
+will produce analyses that others need to trust, audit,
+and rebuild: collaborators, reviewers, and often
+investigators in fields other than their own. The book's
+examples come from health research, where much of
+biostatistics is practiced and the stakes of an analysis
+are easy to see. The practices apply unchanged to
+data-science work outside it.
 
 ## What the reader is assumed to know
 
